@@ -1,0 +1,195 @@
+Logistic Regression & Classification
+==========================================
+
+1️⃣ What is Classification?
+
+Classification = predicting categories.
+
+Examples:
+Email → Spam / Not spam
+Patient → Disease / No disease
+Image → Cat / Dog
+Student → Pass / Fail
+
+Output is discrete (fixed classes).
+
+2️⃣ Types of Classification
+
+✅ Binary Classification
+
+Only 2 classes.
+
+Example:
+0 / 1
+Yes / No
+Fraud / Not fraud
+
+✅ Multiclass Classification
+
+More than 2 classes.
+
+Example:
+Dog / Cat / Horse
+Grade A / B / C
+
+✅ Multilabel Classification
+
+One input can have multiple labels.
+
+Example:
+An image may contain:
+Dog
+Tree
+Car
+So output = multiple tags.
+
+⚡ Now Important Part — Logistic Regression
+
+Despite the name, Logistic Regression is used for classification, not regression.
+
+This is a common exam trap.
+
+🧠 Why Not Linear Regression for Classification?
+
+Imagine predicting Yes/No using linear regression.
+
+Linear regression can give:
+
+-5
+2.3
+100
+0
+But classification needs probability between 0 and 1.
+
+That’s why we use Logistic Regression.
+
+🔥 Logistic Regression Core Idea
+
+Instead of straight line output, it uses:
+Sigmoid Function
+
+Don’t panic. Concept only.
+
+Sigmoid converts any value into range:
+0 to 1
+
+Graph shape = S-shaped curve.
+
+What Logistic Regression Actually Does
+
+Step 1:
+Calculate linear equation:
+
+Step 2:
+Pass it through sigmoid:
+
+Output = probability
+
+Example:
+0.85 → 85% chance diabetic
+0.2 → 20% chance diabetic
+
+Then we apply threshold:
+
+If probability > 0.5 → Class 1
+Else → Class 0
+
+🎯 Key Differences: Linear vs Logistic
+Linear Regression	     Logistic Regression
+Predicts numbers	      Predicts classes
+Output is continuous	  Output is probability
+Uses MSE	              Uses Log Loss
+Straight line	          S-shaped curve
+
+Memorize this comparison. It WILL come.
+
+🧠 Decision Boundary (Very Important)
+
+In classification, model draws a boundary between classes.
+
+Example:
+Marks > 40 → Pass
+Marks ≤ 40 → Fail
+
+That boundary is called decision boundary.
+
+🔥 What You Must Be Able to Explain in Test
+
+You should clearly say:
+
+Logistic regression is used for binary classification.
+
+It uses sigmoid function.
+Output is probability.
+Threshold decides class.
+It models decision boundary.
+
+Now small quick check (only 3 questions, not 10 😌):
+
+1️⃣ Why is sigmoid function needed?  
+-> To convert any value into range: 0 to 1 because classification needs probability and then using the threshold we can decide the class.
+2️⃣ If probability = 0.7 and threshold = 0.5, what class? 
+-> Class 1 because 0.7 > 0.5
+3️⃣ Can logistic regression be used for multiclass problems? 
+-> Yes, logistic regression can be used for multiclass problems.
+
+But not using one sigmoid.
+It uses techniques like:
+
+🔹 One-vs-Rest (OVR)
+
+🔥 One-vs-Rest (OVR) – Simple Idea
+
+Instead of solving 3-class problem at once…
+
+We break it into multiple binary problems.
+
+🐶 Example: Cat / Dog / Horse
+
+We build 3 separate models:
+
+Model 1:
+Cat vs (Dog + Horse)
+
+Model 2:
+Dog vs (Cat + Horse)
+
+Model 3:
+Horse vs (Cat + Dog)
+
+Each model answers:
+
+Is this image my class or not?
+
+🎯 How Final Decision Is Made
+
+Suppose a new image comes.
+
+Model outputs:
+
+Cat model → 0.80
+Dog model → 0.15
+Horse model → 0.05
+
+Highest probability = Cat
+So final answer = Cat.
+
+Each gives probability.
+
+Whichever probability is highest → that class is selected.
+So logistic regression can handle multiclass using strategy extensions.
+
+In sklearn, it automatically does this.
+
+🎯 What You Must Remember
+
+Logistic regression is mainly binary.
+For multiclass → use One-vs-Rest.
+Sigmoid gives probability.
+Threshold decides class.
+It creates a decision boundary.
+
+What is the difference between Linear Regression and Logistic Regression? 
+Linear Regression is used for regression problems where the output is continuous numerical values. It predicts numbers and minimizes Mean Squared Error (MSE).
+
+Logistic Regression is used for classification problems where the output is categorical. It predicts probabilities between 0 and 1 using the sigmoid function and uses Log Loss as the cost function.
