@@ -44,8 +44,18 @@ Changing environments
 In short:
 👉 When rules are too complex → use ML.
 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+📊 2️⃣ Types of Data - ML needs to deal with data to learn patterns
+The 2 types of data: 
+-> Numerical data -> age , height, weight
+-> Categorical data -> Male / Female / Other  , Spam / Not spam  , Yes / No
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 🔥 3️⃣ Types of Machine Learning
 There are 3 main types.
+
 🔵 A) Supervised Learning
 
 We give:
@@ -269,3 +279,11 @@ Correct.
 In ML we usually write:
 y = mx + b
 But both are same concept.
+
+---------------------------------------------
+
+Time to learn data type 
+-> 2 types 
+-> Numerical 
+-> Catogarical 
+
